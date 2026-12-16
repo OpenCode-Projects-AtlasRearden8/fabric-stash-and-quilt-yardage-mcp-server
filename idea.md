@@ -1,0 +1,13 @@
+Problem: Quilters and sewists cannot easily track fabric inventory across physical bins, calculate yardage needed for quilt blocks given fabric width, or manage scrap usage. They end up buying duplicate fabric or running out mid-project because existing tools don't understand quilting-specific measurements like fabric width, bias grain, or block layout calculations. For example, a quilter with 1/2 yard of blue cotton (44" width) trying to make a 12" block with specific piece requirements has no easy way to know if they have enough or need to buy more, leading to duplicate purchases and wasted money.
+
+Who: Hobbyist quilters and sewists who purchase fabric by the yard, organize stashes in bins by color and fiber type, and work on quilt projects involving multiple blocks and pattern pieces. This includes beginners learning to quilt, intermediate crafters managing growing stashes, and small-scale sewists who sell handmade items on Etsy and need accurate fabric accounting without subscription inventory tools.
+
+Today: They cope with spreadsheets that track yardage but not width, paper notes pinned to fabric bins, mental memory, or generic inventory apps that don't account for fabric width (44-45" vs 108" for wideback), bias grain, or quilt block calculations. This results in buying fabric they already own in the wrong width, running out of a specific dye lot mid-project, and scraps that could be reused remaining unidentified. The mental load of remembering "I have enough of this for 3 more blocks" causes decision fatigue and stalled projects.
+
+Alternatives: 
+1. QuiltCalc and similar quilting apps - exist but are iOS-only, track block layouts but not full stash inventory with width/fiber tracking, require accounts/cloud sync, no scrap reuse planning or JSON export for integration
+2. Generic spreadsheet/Excel templates from quilting blogs - lack automatic yardage calculation given fabric width, cannot track scrap reuse across projects, no fiber/content tracking, require manual math for block calculations, no MCP integration
+
+Why this wins: Automatic quilt-block yardage estimation automatically accounting for fabric width and fiber content; scrap tracking and reuse planning for half-finished projects; local-first MCP server, zero network dependencies, no API keys required; JSON export for integration with other tools; specifically designed for fabric yardage, width, color, and fiber tracking from day one; plain local file storage with MIT license for commercial use; Asdale Dynamics credit included; scope focused enough to finish properly without bloating into a general ERP.
+
+VERDICT: BUILD

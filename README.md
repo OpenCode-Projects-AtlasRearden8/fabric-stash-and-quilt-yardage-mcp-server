@@ -6,15 +6,21 @@ Built by Dylan Asdale (Asdale Dynamics, LLC) for beginner-friendly AI education 
 
 ## Usage
 
-The server is a stdio MCP server. It speaks JSON-RPC 2.0 over stdin/stdout. The copy-paste commands below send JSON-RPC messages on stdin and show the responses on stdout.
+The server is a stdio MCP server. It speaks JSON-RPC 2.0 over stdin/stdout — that means you send it one line of JSON on standard input and it prints one line of JSON back on standard output. No web server, no ports, no browser needed.
 
-First, start the server (installed via `pip install -e .` from the project root, or via `python -m fabric_mcp.server`):
+The copy-paste commands below send JSON-RPC messages on stdin and show the responses on stdout. Each command starts a fresh server process, runs one tool, and exits. Your data stays on disk between commands.
+
+First, make sure the package is installed from the project root:
+
+```bash
+pip install -e . --break-system-packages
+```
+
+Or run directly without installing:
 
 ```bash
 python -m fabric_mcp.server
 ```
-
-Then pipe the following one-liners to it:
 
 ### Initialize
 
@@ -92,12 +98,14 @@ printf '%s\n' '{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"
 
 ## Data Files (plain local)
 
-Stored under `.fabric-stash-mcp/`:
-- `fabrics/<id>.json`
-- `projects/<id>.json`
-- `scraps/<id>.json`
+All data lives on disk as plain JSON files. There are two real file types:
 
-No network access, no API keys, no external services.
+- `fabrics/<id>.json` — one per fabric, containing its fields.
+- `projects/<id>.json` — one per project, containing nested arrays of fabrics, blocks, and scraps.
+
+Scraps do **not** live in their own directory; they are entries inside each project's `scraps` array. The default layout keeps `scraps/` empty so you can grow it later if you want separate scrap files. No network access, no API keys, no external services, no accounts needed.
+
+The data directory defaults to `~/.fabric-stash-mcp/` (on Windows `%USERPROFILE%\.fabric-stash-mcp\`). You can point the server at any directory by passing `data_dir=` when constructing a `FabricStore`. Because every write atomically flushes to disk, partial writes never corrupt anything.
 
 ## License
 
